@@ -17,13 +17,13 @@ pip install -r requirements.txt
 ```
 
 Python 3.11 was used. Run every script from this folder. Set `LS_PANEL=combined` for the analysis scripts
-(006, 007, 011-015, 023-030), because the paper uses the combined landslide catalog.
+(006, 007, 011, 013, 015, 019 and 023-030), because the paper uses the combined landslide catalog.
 
 - Bash: `export LS_PANEL=combined`
 - PowerShell: `$env:LS_PANEL = "combined"`
 
-The scripts that use Google Earth Engine (002, 003, 010, 016, 018 and the first run of 020) need your own
-Earth Engine project. Replace `your-earth-engine-project` in 002, 003, 016 and 020.
+The scripts that use Google Earth Engine (002, 003, 010, 016 and 018) need your own
+Earth Engine project. Replace `your-earth-engine-project` in 002, 003 and 016.
 
 ## Start here
 
@@ -44,25 +44,23 @@ LS_PANEL=combined python 004__build_event_panel.py
 | 007 | Control for the shorter SMAP period |
 | 008-010 | Select new records of the Unified Global Landslide Catalogue (UGLC), merge them with the GLC, export their daily series |
 | 011 | Test of the change from June-July to August-September |
-| 012 | Figure 3 |
 | 013 | XGBoost information gain and SHAP interactions |
-| 014_rev_01 | Figure 5 |
 | 015 | Robustness to catalog, location accuracy and region |
 | 016, 017 | Susceptibility predictors and model |
 | 018, 019 | Daily series for the hill tracts, daily hazard and case studies |
-| 020_rev_01 | Figures 1, 6 and 7 |
 | 022 | Check of slope aspect |
 | 023_rev_01 | PID components by month and half-season |
-| 024_rev_01 | Figure 2 |
+| 024_rev_01 | Seasonal cycle and rainfall percentiles on landslide days (also draws Figure 2) |
 | 025_rev_01 | Satellite rainfall against rain gauges |
 | 026_rev_01 | XGBoost gain with mixed rainfall products |
 | 027_rev_01 | Test for records that may describe the same landslide twice |
-| 028_rev_01 | Figure 4 |
 | 029_rev_01, 030_rev_01 | Independent checks of the equations and of the PID function |
 
 Scripts with the suffix `_rev_01` were added or changed during the revision of the paper and write to
 `results/`. The other scripts did not need a new version. They write to a folder with their own name, and
 the `_rev_01` scripts read their results.
+
+The scripts that only draw the figures of the paper are not included.
 
 ## Files that are not included
 
