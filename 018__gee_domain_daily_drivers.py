@@ -10,7 +10,7 @@ Usage (env 20_water_Landslide_special_issue):
   python 018__gee_domain_daily_drivers.py --dry-run
   python 018__gee_domain_daily_drivers.py
 Output: 018__gee_domain_daily_drivers/grid_cells.csv, tasks.txt
-        Drive/GEE_exports_landslide/domain_drivers_<year>.csv  (-> gee/ via 003)
+        Drive/GEE_exports_landslide/domain_drivers_<year>.csv  (copy to gee/)
 """
 import argparse
 import importlib
@@ -63,7 +63,7 @@ def main(dry):
         names.append(name)
         print(f"  submitted {name} ({t.id})")
     (OUT / "tasks.txt").write_text("\n".join(names))
-    print(f"\nThen: python 003__download_from_drive.py --task-file {OUT.name}/tasks.txt --dest {OUT.name}/gee")
+    print(f"\nThen copy the files from the Drive folder to {OUT.name}/gee")
 
 
 if __name__ == "__main__":

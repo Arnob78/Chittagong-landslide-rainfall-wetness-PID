@@ -14,7 +14,7 @@ Usage (env: 20_water_Landslide_special_issue):
 Input : 002__extract_daily_rain_soilmoisture/events_selected.csv, locations.csv
         009__new_events_vs_glc/uglc_new_events.csv
 Output: 010__merge_uglc_and_export/events_combined.csv, locations_combined.csv,
-        tasks.txt (task names, read by 003 --task-file)
+        tasks.txt (names of the export tasks)
         Google Drive/GEE_exports_landslide/drivers2_*.csv
 """
 import importlib
@@ -102,8 +102,8 @@ def run_gee(allloc, dry_run):
         t.start()
         print(f"  submitted {name}  ({t.id})")
     (OUT / "tasks.txt").write_text("\n".join(j[0] for j in jobs))
-    print(f"\n{len(jobs)} tasks submitted. Then: python 003__download_from_drive.py "
-          f"--task-file {OUT.name}/tasks.txt --dest {OUT.name}/gee")
+    print(f"\n{len(jobs)} tasks submitted. Then copy the files from the Drive folder "
+          f"to {OUT.name}/gee")
 
 
 if __name__ == "__main__":

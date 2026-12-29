@@ -191,7 +191,7 @@ def run_gee(pts, dry_run):
         t.start()
         print(f"  submitted {t.config['description'] if hasattr(t, 'config') else ''} ({t.id})")
     (OUT / "tasks.txt").write_text("cht_points_sampled\ncht_stack")
-    print(f"\nThen: python 003__download_from_drive.py --task-file {OUT.name}/tasks.txt --dest {OUT.name}/gee")
+    print(f"\nThen copy the files from the Drive folder to {OUT.name}/gee")
 
 
 if __name__ == "__main__":

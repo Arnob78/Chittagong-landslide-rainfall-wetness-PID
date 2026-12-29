@@ -22,8 +22,9 @@ Python 3.11 was used. Run every script from this folder. Set `LS_PANEL=combined`
 - Bash: `export LS_PANEL=combined`
 - PowerShell: `$env:LS_PANEL = "combined"`
 
-The scripts that use Google Earth Engine (002, 003, 010, 016 and 018) need your own
-Earth Engine project. Replace `your-earth-engine-project` in 002, 003 and 016.
+The scripts that use Google Earth Engine (010, 016 and 018) need your own
+Earth Engine project. Replace `your-earth-engine-project` in 016. They save files to Google Drive, and
+these files must then be copied to the `gee/` folder of the script.
 
 ## Start here
 
@@ -38,11 +39,10 @@ LS_PANEL=combined python 004__build_event_panel.py
 
 | Script | Purpose |
 |---|---|
-| 002, 003 | Select records of the NASA Global Landslide Catalog (GLC), export daily rainfall and soil moisture, download the files |
 | 004 | Builds the daily table with API and other wetness measures |
 | 006_rev_01 | PID (also imported by later scripts) |
 | 007 | Control for the shorter SMAP period |
-| 008-010 | Select new records of the Unified Global Landslide Catalogue (UGLC), merge them with the GLC, export their daily series |
+| 008-010 | Select new records of the Unified Global Landslide Catalogue (UGLC), merge them with the NASA Global Landslide Catalog (GLC), export their daily series |
 | 011 | Test of the change from June-July to August-September |
 | 013 | XGBoost information gain and SHAP interactions |
 | 015 | Robustness to catalog, location accuracy and region |
@@ -60,7 +60,10 @@ Scripts with the suffix `_rev_01` were added or changed during the revision of t
 `results/`. The other scripts did not need a new version. They write to a folder with their own name, and
 the `_rev_01` scripts read their results.
 
-The scripts that only draw the figures of the paper are not included.
+The scripts that only draw the figures of the paper are not included. Script 002, which selected the GLC
+records and exported their daily rainfall and soil moisture, is also not included but its output is in
+`002__extract_daily_rain_soilmoisture/`. Scripts 010 and 018 import functions from 002, so here they document
+the method and do not run on their own. Their output is included and the analysis does not need them.
 
 ## Files that are not included
 
