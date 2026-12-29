@@ -1,5 +1,5 @@
 """
-020__fig_where_when.py
+020__fig_where_when_rev_01.py
 Paper figures for the data, the WHERE stage and the WHERE x WHEN case study.
   fig_study_area      regional event locations (GLC vs new UGLC), SMAP-era share,
                       susceptibility domain, 2023 inventory
@@ -11,8 +11,8 @@ Paper figures for the data, the WHERE stage and the WHERE x WHEN case study.
                       (d) hazard x susceptibility 2023-08-07 + inventory
 Country borders: USDOS LSIB simple 2017 (GEE), cached in data/raw.
 
-Usage (env 20_water_Landslide_special_issue): python 020__fig_where_when.py
-Output: 020__fig_where_when/*.png, *.pdf
+Usage (env 20_water_Landslide_special_issue): python 020__fig_where_when_rev_01.py
+Output: results/020__fig_where_when_rev_01/*.png, *.pdf
 """
 import json
 from pathlib import Path
@@ -253,4 +253,7 @@ def fig_case_study():
 
 
 if __name__ == "__main__":
-    fig_study_area(borders())      # the other two figures are unchanged
+    b = borders()
+    fig_study_area(b)
+    fig_susceptibility(b)
+    fig_case_study()

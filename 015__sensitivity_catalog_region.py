@@ -34,7 +34,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-L3 = importlib.import_module("006__pid_synergy")
+L3 = importlib.import_module("006__pid_synergy_rev_01")
 S11 = importlib.import_module("011__seasonal_switch_test")
 X13 = importlib.import_module("013__xgb_shap_interactions")
 

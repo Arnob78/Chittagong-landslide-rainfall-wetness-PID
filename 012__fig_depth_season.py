@@ -9,7 +9,7 @@ combined GLC+UGLC catalog, IMERG trigger rain.
 II < 0: wetness mostly repeats the rain signal (redundancy dominates)
 II > 0: rain and wetness together carry information neither has alone (synergy)
 
-Input : 006__pid_synergy/<run>/pid_results.csv
+Input : results/006__pid_synergy_rev_01/<run>/pid_results.csv
         011__seasonal_switch_test/<run>/seasonal_switch.csv, monthly_profile.csv
 Output: 012__fig_depth_season/<run>/fig_depth_season.png (+ .pdf)
 """
@@ -39,7 +39,7 @@ KIND = {"sm1_0-7cm": "sm", "API": "rain", "A7": "rain", "sm2_7-28cm": "sm", "A30
 COL = {"sm": "#3a6ea5", "rain": "#c07a2c", "smap": "#2e8b57"}
 EARLY, LATE = "#8fb3d9", "#1f4e79"
 
-pid = pd.read_csv(ROOT / "006__pid_synergy" / (RUN if RUN != "glc" else "") / "pid_results.csv")
+pid = pd.read_csv(ROOT / "results" / "006__pid_synergy_rev_01" / (RUN if RUN != "glc" else "") / "pid_results.csv")
 sw = pd.read_csv(ROOT / "011__seasonal_switch_test" / RUN / "seasonal_switch.csv")
 mp = pd.read_csv(ROOT / "011__seasonal_switch_test" / RUN / "monthly_profile.csv")
 

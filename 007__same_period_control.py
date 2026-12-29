@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-L3 = importlib.import_module("006__pid_synergy")
+L3 = importlib.import_module("006__pid_synergy_rev_01")
 
 ROOT = Path(__file__).parent
 OUT = ROOT / Path(__file__).stem / L3.RUN if L3.RUN else ROOT / Path(__file__).stem

@@ -73,7 +73,7 @@ if part == "eq1":
     say("missing rainfall days:", int(d[["imerg_mm", "chirps_mm"]].isna().sum().sum())); say("largest difference (mm):", {k: float(f"{v:.1e}") for k, v in mx.items()})
 elif part.startswith("pid_"):
     pr = part[4:]; cols = {k: v.format(p=pr) for k, v in WET.items()}; m = panel([f"R2_{pr}", *cols.values()])
-    a = pd.read_csv(P / "006__pid_synergy/combined/pid_results.csv"); a = a[(a.rain == pr) & (a.estimator == "discrete_tail4")]
+    a = pd.read_csv(P / "results/006__pid_synergy_rev_01/combined/pid_results.csv"); a = a[(a.rain == pr) & (a.estimator == "discrete_tail4")]
     c = pd.read_csv(R / "023__pid_components_rev_01/combined/components.csv"); c = c[(c.rain == pr) & c.wet_source.isin([pr, "model"])]
     rb, y, mo = bins(m, f"R2_{pr}"), m.landslide.to_numpy(), m.month.to_numpy(); da, dc, n, uw = 0, 0, 0, 0
     S = {"May-Oct": range(5, 11), "early_Jun-Jul": [6, 7], "late_Aug-Sep": [8, 9], **{s: [i] for i, s in enumerate(("May", "Jun", "Jul", "Aug", "Sep", "Oct"), 5)}}

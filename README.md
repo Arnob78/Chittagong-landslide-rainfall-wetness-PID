@@ -38,11 +38,9 @@ LS_PANEL=combined python 004__build_event_panel.py
 
 | Script | Purpose |
 |---|---|
-| 001 | Counts records in the NASA Global Landslide Catalog (GLC) |
-| 002, 003 | Select GLC records, export daily rainfall and soil moisture, download the files |
+| 002, 003 | Select records of the NASA Global Landslide Catalog (GLC), export daily rainfall and soil moisture, download the files |
 | 004 | Builds the daily table with API and other wetness measures |
-| 005 | Quick table of landslide rate by rainfall and wetness |
-| 006 | PID (also imported by later scripts) |
+| 006_rev_01 | PID (also imported by later scripts) |
 | 007 | Control for the shorter SMAP period |
 | 008-010 | Select new records of the Unified Global Landslide Catalogue (UGLC), merge them with the GLC, export their daily series |
 | 011 | Test of the change from June-July to August-September |
@@ -52,8 +50,7 @@ LS_PANEL=combined python 004__build_event_panel.py
 | 015 | Robustness to catalog, location accuracy and region |
 | 016, 017 | Susceptibility predictors and model |
 | 018, 019 | Daily series for the hill tracts, daily hazard and case studies |
-| 020 | Figures 6 and 7 |
-| 020_rev_01 | Figure 1 |
+| 020_rev_01 | Figures 1, 6 and 7 |
 | 022 | Check of slope aspect |
 | 023_rev_01 | PID components by month and half-season |
 | 024_rev_01 | Figure 2 |
@@ -64,8 +61,8 @@ LS_PANEL=combined python 004__build_event_panel.py
 | 029_rev_01, 030_rev_01 | Independent checks of the equations and of the PID function |
 
 Scripts with the suffix `_rev_01` were added or changed during the revision of the paper and write to
-`results/`. The other scripts write to a folder with their own name. The two versions of 006 do the same
-calculation and differ only in the output folder.
+`results/`. The other scripts did not need a new version. They write to a folder with their own name, and
+the `_rev_01` scripts read their results.
 
 ## Files that are not included
 

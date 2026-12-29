@@ -1,5 +1,5 @@
 """
-006__pid_synergy.py
+006__pid_synergy_rev_01.py
 Partial Information Decomposition (PID) of landslide occurrence L into the
 information carried by trigger rainfall R and antecedent wetness W:
 
@@ -33,7 +33,7 @@ Uncertainty
     link and gives the estimator's bias floor for synergy / II)
 
 Input : 004__build_event_panel/panel.csv.gz
-Output: 006__pid_synergy/pid_results.csv     (all configurations)
+Output: results/006__pid_synergy_rev_01/pid_results.csv     (all configurations)
         006__pid_synergy/pid_main_table.csv  (main configurations, % of total info)
 """
 from pathlib import Path

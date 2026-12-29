@@ -27,7 +27,7 @@ SMAP root zone exists only from 2015-04, so its CV uses 2015-2018 only.
 Usage (env 20_water_Landslide_special_issue): set LS_PANEL=combined, then
   python 013__xgb_shap_interactions.py
 Input : 004__build_event_panel/panel_combined.csv.gz
-        006__pid_synergy/combined/pid_results.csv
+        results/006__pid_synergy_rev_01/combined/pid_results.csv
 Output: 013__xgb_shap_interactions/<run>/info_gain.csv, shap_interactions.csv,
         shap_sample_<rain>_<wetness>.csv.gz (for figures), oof_predictions.csv.gz
 """
@@ -41,7 +41,7 @@ import shap
 import xgboost as xgb
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-L3 = importlib.import_module("006__pid_synergy")
+L3 = importlib.import_module("006__pid_synergy_rev_01")
 
 ROOT = Path(__file__).parent
 OUT = ROOT / Path(__file__).stem / (L3.RUN or "glc")
@@ -90,7 +90,7 @@ def main():
     mo_all = p.month.to_numpy()
     d_all = pd.factorize(p.date)[0]
 
-    pid = pd.read_csv(ROOT / "006__pid_synergy" / (L3.RUN or "") / "pid_results.csv")
+    pid = pd.read_csv(ROOT / "results" / "006__pid_synergy_rev_01" / (L3.RUN or "") / "pid_results.csv")
     pid = pid[(pid.estimator == "discrete_tail4") & pid.term.isin(["I_RW", "I_R"])] \
         .pivot_table(index=["season", "rain", "wetness"], columns="term", values="value")
     pid_gain = (pid["I_RW"] - pid["I_R"]) * 1e3   # mbits
