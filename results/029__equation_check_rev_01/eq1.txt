@@ -1,0 +1,3 @@
+Eq. (1) summation form, A7, A30 and R against the panel: 31 locations, 3317 days, 2 products
+missing rainfall days: 0
+largest difference (mm): {'API': 2.3e-13, 'A7': 0.0, 'A30': 0.0, 'R2': 0.0}

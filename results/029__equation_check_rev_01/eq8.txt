@@ -1,0 +1,1 @@
+Eq. (8): 42 values of G recomputed; largest difference 5.0e-06 mbit

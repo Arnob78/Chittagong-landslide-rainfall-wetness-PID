@@ -1,0 +1,16 @@
+# Python 3.11
+numpy==2.4.6
+pandas==3.1.1
+scipy==1.17.1
+scikit-learn==1.9.1
+xgboost==3.4.2
+shap==0.51.0
+matplotlib==3.11.2
+geopandas==1.2.0
+pyogrio==0.12.1
+shapely==2.2.0
+pyproj==3.7.2
+rasterio==1.4.4
+earthengine-api==1.7.53
+google-auth==2.63.1
+requests==2.34.2

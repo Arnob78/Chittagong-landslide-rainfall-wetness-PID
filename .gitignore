@@ -1,0 +1,6 @@
+__pycache__/
+data/raw/
+# larger than GitHub's 100 MB file limit; README.md explains how to make them
+004__build_event_panel/panel*.csv.gz
+013__xgb_shap_interactions/*/oof_predictions.csv.gz
+016__gee_susceptibility_predictors/gee/cht_stack*.tif

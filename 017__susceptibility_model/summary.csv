@@ -1,0 +1,14 @@
+,value
+zone_km2,1135.5107
+n_pos,1789.0
+n_neg,5357.0
+n_static_features,21.0
+top10_share_2023,0.891
+top20_share_2023,0.9586
+success_auc_2023,0.9592
+hist_n,31.0
+hist_mean_pct_radius,0.5408
+hist_random_mean,0.4952
+hist_p,0.0118
+hist_mean_pct_point,0.4976
+hist_share_top20_point,0.2581

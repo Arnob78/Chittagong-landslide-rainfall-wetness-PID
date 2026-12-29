@@ -1,0 +1,16 @@
+dry two-day windows, CHIRPS: 44.9% of the location-days, 18.3% of the landslide days
+440 terms, 12 tie draws: largest range 0.0623 mbit; saved value within 3 sd of the draws in 100.0%; largest distance from the mean 0.0246 mbit
+                           saved      lo      hi
+wetness season  term                            
+API     Jun-Jul red_imin  0.1852  0.1852  0.1852
+                syn_imin  0.1899  0.1875  0.1916
+                II        0.0047  0.0023  0.0064
+        Aug-Sep red_imin  0.0473  0.0473  0.0473
+                syn_imin  0.0677  0.0581  0.0798
+                II        0.0205  0.0108  0.0325
+A7      Jun-Jul red_imin  0.1742  0.1741  0.1742
+                syn_imin  0.1852  0.1797  0.1857
+                II        0.0110  0.0055  0.0116
+        Aug-Sep red_imin  0.0661  0.0661  0.0661
+                syn_imin  0.0970  0.0904  0.1128
+                II        0.0309  0.0243  0.0467

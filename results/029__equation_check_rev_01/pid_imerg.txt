@@ -1,0 +1,2 @@
+Eqs. (2)-(6), imerg: 76 comparisons, 8 terms each
+largest difference (mbit): 0.0000 against 006, 0.0001 against 023; largest unique wetness term in 023: 0.0000

@@ -1,0 +1,17 @@
+rain,wetness,season,n_events,gain,ci_lo,ci_hi,p_le0
+imerg,API_imerg,Jun-Jul,363,0.1753,0.0692,0.2848,0.002
+imerg,API_imerg,Aug-Sep,238,0.0223,-0.0778,0.1331,0.3154
+imerg,A7_imerg,Jun-Jul,363,0.1701,0.07,0.2718,0.002
+imerg,A7_imerg,Aug-Sep,238,0.0169,-0.09,0.1105,0.4052
+imerg,API_chirps,Jun-Jul,363,0.0695,-0.0176,0.1679,0.0719
+imerg,API_chirps,Aug-Sep,238,-0.0002,-0.0736,0.0641,0.485
+imerg,A7_chirps,Jun-Jul,363,0.0763,-0.021,0.1714,0.0599
+imerg,A7_chirps,Aug-Sep,238,0.0026,-0.0692,0.0671,0.4471
+chirps,API_imerg,Jun-Jul,363,0.22,0.1023,0.3441,0.002
+chirps,API_imerg,Aug-Sep,238,0.0459,-0.0713,0.1641,0.2295
+chirps,A7_imerg,Jun-Jul,363,0.2222,0.1173,0.3393,0.002
+chirps,A7_imerg,Aug-Sep,238,0.0232,-0.1096,0.1332,0.3812
+chirps,API_chirps,Jun-Jul,363,0.1112,0.0013,0.2103,0.0279
+chirps,API_chirps,Aug-Sep,238,0.0237,-0.0376,0.0861,0.2495
+chirps,A7_chirps,Jun-Jul,363,0.1572,0.0575,0.2642,0.004
+chirps,A7_chirps,Aug-Sep,238,0.0244,-0.0512,0.0878,0.2096

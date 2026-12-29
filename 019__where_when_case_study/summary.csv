@@ -1,0 +1,13 @@
+test,model,n,median_day_percentile,share_top5pct_days,share_top1pct_days,best_rank_2023,max_pct_all_years,auc,mean_percentile,random_mean,p
+T1 catalogue event days in domain,haz_rain,30,0.9883,0.8667,0.4,,,,,,
+T1 catalogue event days in domain,haz_rain_api,30,0.989,0.8667,0.4,,,,,,
+T2 best rank 5-8 Aug 2023 (of 184 days),haz_rain,4,,,,1.0,0.9997,,,,
+T2 best rank 5-8 Aug 2023 (of 184 days),haz_rain_api,4,,,,1.0,0.9984,,,,
+"T3 2023 inventory vs domain negatives, 2023-08-06",susceptibility,6712,,,,,,0.9619,,,
+"T3 2023 inventory vs domain negatives, 2023-08-06",hazard_day,6712,,,,,,0.3897,,,
+"T3 2023 inventory vs domain negatives, 2023-08-06",hazard_x_susceptibility,6712,,,,,,0.9367,,,
+"T3 2023 inventory vs domain negatives, 2023-08-07",susceptibility,6712,,,,,,0.9619,,,
+"T3 2023 inventory vs domain negatives, 2023-08-07",hazard_day,6712,,,,,,0.5389,,,
+"T3 2023 inventory vs domain negatives, 2023-08-07",hazard_x_susceptibility,6712,,,,,,0.9612,,,
+T4 June 2017 events (radius-mean percentile),susceptibility,11,,,,,,,0.5535,0.4946,0.0237
+T4 June 2017 events (radius-mean percentile),hazard_x_susceptibility,11,,,,,,,0.5966,0.5051,0.014

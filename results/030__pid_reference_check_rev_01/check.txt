@@ -1,0 +1,4 @@
+A. Fig. 4A  printed: [0.333333 0.333333 0.584963 0.333333]  our code: [0.333333 0.333333 0.584963 0.333333]
+B. XOR      printed: [0 0 0 1]  our code: [0. 0. 0. 1.]
+C. 2000 random tables: largest difference 8.3e-16 bits; smallest part -2.6e-16 bits; II against synergy minus redundancy 5.6e-17
+RESULT: all checks passed
