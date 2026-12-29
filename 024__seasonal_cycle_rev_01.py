@@ -52,7 +52,10 @@ def main():
     print(clim.round(3).to_string()); print(ev.to_string())
 
     plt.rcParams.update({"font.size": 9})
-    fig, ax = plt.subplots(2, 2, figsize=(7.5, 5.8), constrained_layout=True)
+    fig = plt.figure(figsize=(7.5, 5.8), constrained_layout=True)
+    rows_ = fig.add_gridspec(2, 1)
+    top, low = rows_[0].subgridspec(1, 2), rows_[1].subgridspec(1, 2, width_ratios=[1, 1.75])   # panel d carries the data values
+    ax = np.array([[fig.add_subplot(g[0]), fig.add_subplot(g[1])] for g in (top, low)])
     doy = p.assign(doy=p.date.dt.day_of_year).query("doy<=365").groupby("doy")[cols].mean()
     x = pd.to_datetime("2015-01-01") + pd.to_timedelta(doy.index - 1, unit="D")
     ticks = pd.to_datetime([f"2015-{m:02d}-01" for m in range(1, 13)])
@@ -69,7 +72,7 @@ def main():
     ax[0, 1].set(title="(b) Antecedent precipitation index", ylabel="API (mm)")
     ax[1, 0].set(title="(c) ERA5-Land soil moisture", ylabel="Soil moisture (m$^3$ m$^{-3}$)")
     for a in (ax[0, 0], ax[0, 1], ax[1, 0]):
-        a.set_xticks(ticks[::2]); a.set_xticklabels(MON[::2]); a.legend(frameon=False, fontsize=8, loc="upper left")
+        a.set_xticks(ticks[::2]); a.set_xticklabels(MON[::2]); a.legend(frameon=False, fontsize=8 if a is not ax[1, 0] else 7, loc="upper left", handlelength=2 if a is not ax[1, 0] else 1.1)
         if a is not ax[0, 0]:
             a.axvspan(pd.Timestamp("2015-06-01"), pd.Timestamp("2015-08-01"), color="#8fb0d9", alpha=.2, lw=0)
             a.axvspan(pd.Timestamp("2015-08-01"), pd.Timestamp("2015-10-01"), color="#1b3a5c", alpha=.15, lw=0)
@@ -79,11 +82,17 @@ def main():
         for s, ms in (("Jun–Jul", [6, 7]), ("Aug–Sep", [8, 9])):
             for e, colr in ((0, "0.75"), (1, "#c0392b")):
                 v = pc[c][q.month.isin(ms).to_numpy() & (q.landslide == e).to_numpy()]
-                bp = b.boxplot(v[~np.isnan(v)], positions=[pos], widths=.7, whis=(10, 90), showfliers=False, patch_artist=True)
-                bp["boxes"][0].set_facecolor(colr); bp["medians"][0].set_color("k"); pos += 1
+                v = v[~np.isnan(v)]
+                bp = b.boxplot(v, positions=[pos], widths=.92, whis=(10, 90), showfliers=False, patch_artist=True)
+                bp["boxes"][0].set_facecolor(colr); bp["medians"][0].set_color("k")
+                lo, md, hi = np.percentile(v, (10, 50, 90))     # values at the whisker ends and at the median
+                b.text(pos, lo - .012, f"{lo:.2f}", ha="center", va="top", fontsize=6.3)
+                b.text(pos, md - .012, f"{md:.2f}", ha="center", va="top", fontsize=6.3, fontweight="bold", color="w" if e else "k")
+                b.text(pos, hi + .010, f"{hi:.2f}", ha="center", va="bottom", fontsize=6.3)
+                pos += 1
             lab.append((pos - 1.5, f"{nm}\n{s}")); pos += .6
-    b.set_xticks([l[0] for l in lab]); b.set_xticklabels([l[1] for l in lab], fontsize=7, rotation=45, ha="right")
-    b.set(title="(d) Landslide (red), other days (gray)", ylabel="Within-location percentile", ylim=(0, 1))
+    b.set_xticks([l[0] for l in lab]); b.set_xticklabels([l[1] for l in lab], fontsize=7)
+    b.set(title="(d) Landslide (red), other days (gray)", ylabel="Within-location percentile", ylim=(0, 1.07), xlim=(-.65, pos - .95), yticks=np.arange(0, 1.01, .2))
     for e in ("png", "pdf"):
         fig.savefig(OUT / f"fig_seasonal_cycle.{e}", dpi=300)
     print("Saved", OUT)

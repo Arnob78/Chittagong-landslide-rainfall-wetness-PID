@@ -57,7 +57,7 @@ def main():
     for u, d in data.items():
         x = pd.DataFrame({"gauge": d.gauge, "imerg": d.imerg_mm.shift(lag), "chirps": d.chirps_mm.shift(lag)})
         x[x.gauge.isna()] = np.nan
-        two, seven = x.rolling(2, min_periods=2).sum(), x.rolling(7, min_periods=7).sum()
+        two, seven = (x.rolling(k, min_periods=k).sum().round(6) for k in (2, 7))     # round: running sums leave errors of 1e-13 that break ties
         mon = x.index.month
         tab.append({"usaf": u, "name": st.loc[u, "STATION NAME"], "lat": st.loc[u, "LAT"], "lon": st.loc[u, "LON"],
                     "elev_m": float(st.loc[u, "ELEV(M)"]), "loc_id": pair[u][0], "dist_km": round(pair[u][1], 1),
